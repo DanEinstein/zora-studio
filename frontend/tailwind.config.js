@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Zora light studio palette
+        // Zora light studio palette (brief-pinned)
         background: '#F8F7F4',
         sidebar: '#242424',
         'on-sidebar': '#F8F7F4',
@@ -82,20 +82,20 @@ export default {
         sidebar: '17.5rem',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-        'body-sm': ['Inter'],
-        'headline-xl-mobile': ['Inter'],
-        'body-lg': ['Inter'],
-        'headline-md': ['Inter'],
-        'label-md': ['JetBrains Mono'],
-        'code-md': ['JetBrains Mono'],
-        'headline-lg': ['Inter'],
-        'headline-xl': ['Inter'],
-        'label-sm': ['JetBrains Mono'],
-        'body-md': ['Inter'],
-        'headline-sm': ['Inter'],
-        'code-lg': ['JetBrains Mono'],
+        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        'body-sm': ['"IBM Plex Sans"'],
+        'headline-xl-mobile': ['"IBM Plex Sans"'],
+        'body-lg': ['"IBM Plex Sans"'],
+        'headline-md': ['"IBM Plex Sans"'],
+        'label-md': ['"IBM Plex Sans"'],
+        'code-md': ['"JetBrains Mono"'],
+        'headline-lg': ['"IBM Plex Sans"'],
+        'headline-xl': ['"IBM Plex Sans"'],
+        'label-sm': ['"IBM Plex Sans"'],
+        'body-md': ['"IBM Plex Sans"'],
+        'headline-sm': ['"IBM Plex Sans"'],
+        'code-lg': ['"JetBrains Mono"'],
       },
       fontSize: {
         'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
@@ -113,7 +113,7 @@ export default {
         ],
         'label-md': [
           '12px',
-          { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' },
+          { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' },
         ],
         'code-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
         'headline-lg': [
@@ -125,8 +125,8 @@ export default {
           { lineHeight: '48px', letterSpacing: '-0.025em', fontWeight: '700' },
         ],
         'label-sm': [
-          '11px',
-          { lineHeight: '14px', letterSpacing: '0.06em', fontWeight: '600' },
+          '12px',
+          { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' },
         ],
         'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
         'headline-sm': [

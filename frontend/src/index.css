@@ -37,6 +37,16 @@
     outline: 2px solid theme('colors.primary');
     outline-offset: 2px;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer components {
@@ -45,7 +55,7 @@
   }
 
   .studio-field {
-    @apply w-full bg-surface-container-lowest text-on-surface px-4 py-3.5 rounded-xl border border-outline-variant shadow-soft placeholder:text-outline transition-[background-color,box-shadow,border-color] duration-150;
+    @apply w-full bg-surface-container-lowest text-on-surface px-4 py-3.5 rounded-xl border border-outline-variant placeholder:text-outline transition-[background-color,box-shadow,border-color] duration-150;
   }
 
   .studio-field:hover:not(:disabled):not(:focus) {
@@ -57,7 +67,7 @@
   }
 
   .studio-chip {
-    @apply px-4 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-label-sm text-label-sm border border-outline-variant transition-colors duration-150;
+    @apply px-3.5 py-2 rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm border border-outline-variant transition-colors duration-150;
   }
 
   .studio-chip:hover:not(:disabled) {
@@ -72,6 +82,10 @@
     @apply opacity-45 pointer-events-none;
   }
 
+  .studio-label {
+    @apply font-label-sm text-label-sm text-on-surface-variant;
+  }
+
   .sidebar-nav-item {
     @apply w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left transition-colors duration-150 font-body-md text-body-md;
   }
@@ -81,7 +95,7 @@
   }
 
   .sidebar-nav-item-active {
-    @apply bg-primary text-on-primary font-semibold shadow-soft;
+    @apply bg-primary text-on-primary font-semibold;
   }
 
   .prose-zora {

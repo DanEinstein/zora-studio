@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Code2, Sparkles, Tag, Terminal, X } from 'lucide-react'
+import { Sparkles, X } from 'lucide-react'
 
 const COMBINED_MAX = 4000
 
@@ -42,7 +42,8 @@ export default function InputStudio({
   const commitTag = () => {
     const value = tagDraft.trim()
     if (!value) return
-    const normalized = value.startsWith('#') || value.startsWith('@') ? value : `#${value}`
+    const normalized =
+      value.startsWith('#') || value.startsWith('@') ? value : `#${value}`
     if (!tags.includes(normalized)) {
       onTagsChange([...tags, normalized])
     }
@@ -55,74 +56,77 @@ export default function InputStudio({
 
   return (
     <div className="col-span-12 xl:col-span-6 flex flex-col gap-6">
-      <section className="studio-panel p-6 lg:p-7 flex flex-col gap-6">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-              <Terminal className="w-5 h-5" strokeWidth={2} />
-            </div>
-            <div>
-              <h2 className="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">
-                Input Studio
-              </h2>
-              <p className="font-label-sm text-label-sm text-on-surface-variant mt-0.5">
-                Concept description and source notes
-              </p>
-            </div>
-          </div>
-          <span className="font-label-sm text-label-sm text-secondary flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary-container/60 border border-secondary/20">
-            <Code2 className="w-3.5 h-3.5" strokeWidth={2} />
-            MD + RUST
-          </span>
-        </div>
+      <section className="studio-panel p-6 lg:p-8 flex flex-col gap-6">
+        <header>
+          <h2 className="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">
+            Compose
+          </h2>
+          <p className="font-label-sm text-label-sm text-on-surface-variant mt-1">
+            Topic, context and source notes for Ollama
+          </p>
+        </header>
 
         <div className="flex flex-col gap-2">
-          <span className="font-label-sm text-label-sm text-outline uppercase tracking-wider">
-            Topic or concept title
-          </span>
+          <label htmlFor="zora-topic" className="studio-label">
+            Topic
+          </label>
           <input
+            id="zora-topic"
             type="text"
             value={topic}
             onChange={(e) => onTopicChange(e.target.value)}
-            placeholder="e.g. Raft Consensus Implementation Notes"
+            placeholder="Raft consensus implementation notes"
             className="studio-field font-headline-sm text-headline-sm"
           />
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="font-label-sm text-label-sm text-outline uppercase tracking-wider">
-            Event or study description
-          </span>
+          <label htmlFor="zora-description" className="studio-label">
+            Context
+          </label>
           <textarea
+            id="zora-description"
             rows={5}
             value={description}
             onChange={(e) => onDescriptionChange(e.target.value)}
-            placeholder="Describe the event, breakthrough or study milestone..."
+            placeholder="Describe the study milestone or breakthrough..."
             className="studio-field font-body-md text-body-md resize-none leading-relaxed min-h-[140px]"
           />
         </div>
 
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between font-label-sm text-label-sm text-outline gap-2">
-            <span className="uppercase tracking-wider">Raw notes and code snippets</span>
-            <span className="text-on-surface-variant tabular-nums shrink-0 normal-case tracking-normal">
-              {approxTokens} tokens / {notesLines} lines / {combinedLength}/{COMBINED_MAX}
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="zora-notes" className="studio-label">
+              Notes and code
+            </label>
+            <span className="font-mono text-code-md text-on-surface-variant tabular-nums shrink-0">
+              {approxTokens} tok / {notesLines} lines / {combinedLength}/
+              {COMBINED_MAX}
             </span>
           </div>
-          <div className="relative rounded-xl bg-surface-container-lowest p-2 overflow-hidden border border-outline-variant shadow-soft focus-within:ring-2 focus-within:ring-primary/15 focus-within:border-primary/50 transition-[box-shadow,border-color]">
-            <div className="flex gap-2">
-              <div className="select-none py-2.5 px-1.5 text-right font-label-sm text-label-sm text-outline/50 flex flex-col gap-1">
-                {Array.from({ length: Math.max(6, Math.min(notesLines, 14)) }, (_, i) => (
-                  <span key={i}>{String(i + 1).padStart(2, '0')}</span>
-                ))}
+          <div className="relative rounded-xl bg-surface-container-lowest overflow-hidden border border-outline-variant focus-within:ring-2 focus-within:ring-primary/15 focus-within:border-primary/50 transition-[box-shadow,border-color]">
+            <div className="flex gap-0">
+              <div
+                className="select-none py-3.5 px-2.5 text-right font-mono text-code-md text-outline/45 flex flex-col gap-0.5 border-r border-outline-variant/80 bg-surface-container-high/40"
+                aria-hidden
+              >
+                {Array.from(
+                  { length: Math.max(6, Math.min(notesLines, 14)) },
+                  (_, i) => (
+                    <span key={i} className="leading-relaxed">
+                      {i + 1}
+                    </span>
+                  ),
+                )}
               </div>
               <textarea
+                id="zora-notes"
                 rows={8}
                 spellCheck={false}
                 value={notes}
                 maxLength={COMBINED_MAX}
                 onChange={(e) => onNotesChange(e.target.value)}
-                className="w-full bg-transparent text-on-surface font-code-lg text-code-lg p-2.5 focus:outline-none resize-none leading-relaxed placeholder:text-outline selection:bg-primary/15 selection:text-on-surface min-h-[200px]"
+                className="w-full bg-transparent text-on-surface font-code-lg text-code-lg p-3.5 focus:outline-none resize-none leading-relaxed placeholder:text-outline selection:bg-primary/15 selection:text-on-surface min-h-[220px]"
                 placeholder="Paste raw notes, bullets or code..."
               />
             </div>
@@ -130,20 +134,15 @@ export default function InputStudio({
         </div>
       </section>
 
-      <section className="studio-panel p-6 lg:p-7 flex flex-col gap-5">
-        <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center">
-            <Tag className="w-5 h-5" strokeWidth={2} />
-          </div>
-          <div>
-            <h2 className="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">
-              Hashtags and mentions
-            </h2>
-            <p className="font-label-sm text-label-sm text-on-surface-variant mt-0.5">
-              Audience tags for distribution
-            </p>
-          </div>
-        </div>
+      <section className="studio-panel p-6 lg:p-8 flex flex-col gap-4">
+        <header>
+          <h2 className="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">
+            Tags
+          </h2>
+          <p className="font-label-sm text-label-sm text-on-surface-variant mt-1">
+            Hashtags and mentions for distribution
+          </p>
+        </header>
 
         <div className="flex flex-wrap items-center gap-2 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant min-h-[64px] focus-within:ring-2 focus-within:ring-primary/15 focus-within:border-primary/50 transition-[box-shadow,border-color]">
           {tags.map((tag) => {
@@ -182,7 +181,7 @@ export default function InputStudio({
             }}
             onBlur={commitTag}
             className="bg-transparent text-on-surface text-body-sm placeholder:text-outline outline-none px-2 py-1.5 flex-1 min-w-[160px]"
-            placeholder="Add #tag or @mention..."
+            placeholder="Add #tag or @mention"
           />
         </div>
       </section>
@@ -197,21 +196,23 @@ export default function InputStudio({
           <div className="flex items-center gap-4">
             <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center">
               <Sparkles
-                className={`text-on-primary w-6 h-6 transition-transform duration-300 ${isGenerating ? 'animate-pulse' : 'group-hover:rotate-12'}`}
+                className={`text-on-primary w-6 h-6 transition-transform duration-300 ${
+                  isGenerating ? 'animate-pulse' : 'group-hover:rotate-12'
+                }`}
                 strokeWidth={2}
               />
             </div>
             <div className="text-left">
               <span className="text-on-primary font-headline-sm text-headline-sm font-bold block leading-none">
-                {isGenerating ? 'Generating draft...' : 'Generate Post / Article'}
+                {isGenerating ? 'Generating draft...' : 'Generate'}
               </span>
               <span className="text-on-primary/75 font-label-sm text-label-sm mt-1.5 block">
-                Synthesize notes into the target format
+                Turn notes into the target format
               </span>
             </div>
           </div>
           <kbd className="px-3 py-2 rounded-lg bg-white/15 text-on-primary/90 text-label-sm font-label-sm border border-white/20">
-            {modHint} + Enter
+            {modHint}+Enter
           </kbd>
         </div>
       </button>
