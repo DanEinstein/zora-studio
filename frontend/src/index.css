@@ -17,15 +17,73 @@
     display: none;
   }
 
-  html.dark,
+  html {
+    color-scheme: light;
+  }
+
+  html,
+  body,
   #root {
     background-color: theme('colors.background');
     color: theme('colors.on-surface');
     min-height: 100%;
   }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.primary');
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
+  .studio-panel {
+    @apply bg-surface rounded-2xl border border-outline-variant shadow-card;
+  }
+
+  .studio-field {
+    @apply w-full bg-surface-container-lowest text-on-surface px-4 py-3.5 rounded-xl border border-outline-variant shadow-soft placeholder:text-outline transition-[background-color,box-shadow,border-color] duration-150;
+  }
+
+  .studio-field:hover:not(:disabled):not(:focus) {
+    @apply border-outline/40;
+  }
+
+  .studio-field:focus {
+    @apply bg-surface border-primary/50 ring-2 ring-primary/15 outline-none;
+  }
+
+  .studio-chip {
+    @apply px-4 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-label-sm text-label-sm border border-outline-variant transition-colors duration-150;
+  }
+
+  .studio-chip:hover:not(:disabled) {
+    @apply bg-surface border-outline/50 text-on-surface;
+  }
+
+  .studio-chip:focus-visible {
+    @apply outline-none ring-2 ring-primary/30 border-primary/40;
+  }
+
+  .studio-chip:disabled {
+    @apply opacity-45 pointer-events-none;
+  }
+
+  .sidebar-nav-item {
+    @apply w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left transition-colors duration-150 font-body-md text-body-md;
+  }
+
+  .sidebar-nav-item-idle {
+    @apply text-on-sidebar-muted hover:bg-white/5 hover:text-on-sidebar;
+  }
+
+  .sidebar-nav-item-active {
+    @apply bg-primary text-on-primary font-semibold shadow-soft;
+  }
+
   .prose-zora {
     @apply text-on-surface text-body-md font-body-md leading-relaxed;
   }
@@ -33,7 +91,7 @@
   .prose-zora h1,
   .prose-zora h2,
   .prose-zora h3 {
-    @apply font-headline-sm text-headline-sm text-on-surface font-bold mt-3 mb-2;
+    @apply font-headline-sm text-headline-sm text-on-surface font-bold mt-4 mb-2;
   }
 
   .prose-zora p {
@@ -46,7 +104,7 @@
 
   .prose-zora a,
   .prose-zora .mention {
-    @apply text-secondary font-medium;
+    @apply text-primary font-medium;
   }
 
   .prose-zora ul {
@@ -62,11 +120,11 @@
   }
 
   .prose-zora code {
-    @apply px-1.5 py-0.5 bg-surface-container rounded font-code-md text-code-md text-primary;
+    @apply px-1.5 py-0.5 bg-surface-container-high rounded font-code-md text-code-md text-primary;
   }
 
   .prose-zora pre {
-    @apply p-3.5 font-code-md text-code-md text-on-surface overflow-x-auto leading-relaxed bg-surface-container-lowest rounded-lg border border-outline-variant/30 my-3;
+    @apply p-4 font-code-md text-code-md text-on-surface overflow-x-auto leading-relaxed bg-surface-container-lowest rounded-xl border border-outline-variant my-3;
   }
 
   .prose-zora pre code {

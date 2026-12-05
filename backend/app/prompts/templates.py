@@ -5,7 +5,7 @@ _PLATFORM_RULES: dict[Platform, str] = {
     Platform.linkedin: (
         "Target: LinkedIn post.\n"
         "- Length: 150–300 words, strictly under 3,000 characters.\n"
-        "- Format: short paragraphs, bullet lists, and optional light emoji use.\n"
+        "- Format: short paragraphs, bullet lists and optional light emoji use.\n"
         "- Professional and energetic; lead with key takeaways.\n"
         "- End with a clear engagement question for comments.\n"
         "- If hashtags are enabled, place a trailing hashtag block at the end."
@@ -22,7 +22,7 @@ _PLATFORM_RULES: dict[Platform, str] = {
         "Target: Substack newsletter issue.\n"
         "- Length: 400–800 words.\n"
         "- Format: newsletter style with a warm introduction, structured key "
-        "points, and a concise conclusion.\n"
+        "points and a concise conclusion.\n"
         "- Tone should feel personal and conversational — developer-to-developer."
     ),
 }
@@ -54,7 +54,7 @@ def build_system_prompt(req: GenerateRequest) -> str:
         f"Format the output strictly for platform: {req.platform.value}.\n"
         "Rules:\n"
         "- Directly output the FINAL post content only. "
-        "Do NOT include greetings, preamble, meta commentary, or explanations "
+        "Do NOT include greetings, preamble, meta commentary or explanations "
         "about what you are writing.\n"
         f"- Use tone: {req.tone.value}.\n"
         f"- {hashtags_line}\n"
