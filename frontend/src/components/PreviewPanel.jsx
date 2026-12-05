@@ -93,13 +93,13 @@ export default function PreviewPanel({
   }
 
   return (
-    <div className="col-span-12 lg:col-span-7 flex flex-col gap-4">
+    <div className="col-span-12 lg:col-span-6 flex flex-col gap-4">
       {/* Vault header */}
       <div className="bg-surface-container-low rounded-xl p-space-md shadow-xl border border-outline-variant/30 flex flex-col gap-space-sm">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_#4edea3]" />
-            <span className="font-headline-sm text-headline-sm font-bold text-on-surface">
+            <span className="font-headline-md text-headline-md font-bold text-on-surface">
               GENERATED POST STAGING VAULT
             </span>
             <span className="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary text-label-sm font-label-sm border border-secondary/30 ml-1">
@@ -161,7 +161,7 @@ export default function PreviewPanel({
 
         {/* Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-          <div className="bg-surface-container-lowest p-2 rounded-lg border border-outline-variant/20 flex flex-col justify-between">
+          <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/20 flex flex-col justify-between min-h-[72px]">
             <div className="flex items-center justify-between text-label-sm font-label-sm">
               <span className="text-outline">Characters</span>
               <span className="text-primary font-bold">
@@ -178,7 +178,7 @@ export default function PreviewPanel({
               />
             </div>
           </div>
-          <div className="bg-surface-container-lowest p-2 rounded-lg border border-outline-variant/20 flex items-center justify-between">
+          <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/20 flex items-center justify-between min-h-[72px]">
             <div>
               <span className="text-outline text-label-sm font-label-sm block">Words</span>
               <span className="text-on-surface font-headline-sm font-semibold text-headline-sm">
@@ -187,7 +187,7 @@ export default function PreviewPanel({
             </div>
             <FileText className="w-5 h-5 text-outline-variant" strokeWidth={1.5} />
           </div>
-          <div className="bg-surface-container-lowest p-2 rounded-lg border border-outline-variant/20 flex items-center justify-between">
+          <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/20 flex items-center justify-between min-h-[72px]">
             <div>
               <span className="text-outline text-label-sm font-label-sm block">Read Time</span>
               <span className="text-secondary font-headline-sm font-semibold text-headline-sm">
@@ -196,7 +196,7 @@ export default function PreviewPanel({
             </div>
             <Clock className="w-5 h-5 text-outline-variant" strokeWidth={1.5} />
           </div>
-          <div className="bg-surface-container-lowest p-2 rounded-lg border border-outline-variant/20 flex items-center justify-between">
+          <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/20 flex items-center justify-between min-h-[72px]">
             <div>
               <span className="text-outline text-label-sm font-label-sm block">Entities</span>
               <span className="text-tertiary font-headline-sm font-semibold text-headline-sm">
@@ -209,7 +209,7 @@ export default function PreviewPanel({
       </div>
 
       {/* Preview canvas */}
-      <div className="bg-surface-container-low rounded-xl p-space-md shadow-xl border border-outline-variant/30 flex flex-col gap-4 min-h-[320px]">
+      <div className="bg-surface-container-low rounded-xl p-space-md shadow-xl border border-outline-variant/30 flex flex-col gap-4 min-h-[480px]">
         <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container to-secondary ring-2 ring-primary/30 flex items-center justify-center text-on-primary font-headline-sm font-bold">

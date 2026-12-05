@@ -200,7 +200,7 @@ export default function App() {
         ) : null}
 
         {/* Dual workspace grid */}
-        <div className="max-w-7xl mx-auto px-6 py-6 grid grid-cols-12 gap-6 items-start w-full">
+        <div className="max-w-[1400px] mx-auto px-6 py-6 grid grid-cols-12 gap-x-8 gap-y-6 lg:gap-x-16 items-start w-full">
           <InputStudio
             platform={platform}
             onPlatformChange={setPlatform}

@@ -6,7 +6,7 @@ const PLATFORMS = [
     label: 'LinkedIn',
     hint: '3,000 max',
     icon: (
-      <span className="w-6 h-6 rounded flex items-center justify-center bg-primary text-on-primary font-label-md font-bold text-label-md shadow-sm">
+      <span className="w-5 h-5 rounded flex items-center justify-center bg-primary text-on-primary font-label-sm font-bold text-label-sm shadow-sm">
         in
       </span>
     ),
@@ -16,7 +16,7 @@ const PLATFORMS = [
     label: 'Medium',
     hint: 'Long-form',
     icon: (
-      <span className="w-6 h-6 rounded flex items-center justify-center bg-surface-container-highest text-on-surface font-label-md font-bold text-label-md">
+      <span className="w-5 h-5 rounded flex items-center justify-center bg-surface-container-highest text-on-surface font-label-sm font-bold text-label-sm">
         M
       </span>
     ),
@@ -26,8 +26,8 @@ const PLATFORMS = [
     label: 'Substack',
     hint: 'Newsletter',
     icon: (
-      <span className="w-6 h-6 rounded flex items-center justify-center bg-surface-container-highest text-on-surface font-label-md font-bold text-label-md">
-        <Bookmark className="w-[15px] h-[15px]" strokeWidth={2} />
+      <span className="w-5 h-5 rounded flex items-center justify-center bg-surface-container-highest text-on-surface font-label-sm font-bold text-label-sm">
+        <Bookmark className="w-3 h-3" strokeWidth={2} />
       </span>
     ),
   },
@@ -47,11 +47,11 @@ export default function PlatformTabs({ platform, onChange }) {
             onClick={() => onChange(p.id)}
             className={
               active
-                ? 'platform-tab relative group flex flex-col items-start p-space-sm rounded-lg bg-surface-container-high transition-all text-left shadow-[0_0_20px_rgba(160,120,255,0.18)] border border-primary/40'
-                : 'platform-tab relative group flex flex-col items-start p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high transition-all text-left border border-outline-variant/20'
+                ? 'platform-tab relative group flex flex-col items-start px-2.5 py-2 rounded-lg bg-surface-container-high transition-all text-left shadow-[0_0_20px_rgba(160,120,255,0.18)] border border-primary/40'
+                : 'platform-tab relative group flex flex-col items-start px-2.5 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-all text-left border border-outline-variant/20'
             }
           >
-            <div className="w-full flex items-center justify-between mb-1.5">
+            <div className="w-full flex items-center justify-between mb-1">
               {p.icon}
               <span
                 className={
@@ -64,8 +64,8 @@ export default function PlatformTabs({ platform, onChange }) {
             <span
               className={
                 active
-                  ? 'font-headline-sm text-headline-sm text-on-surface block font-semibold leading-tight'
-                  : 'font-headline-sm text-headline-sm text-on-surface-variant group-hover:text-on-surface block font-semibold leading-tight'
+                  ? 'font-headline-sm text-headline-sm text-on-surface block font-semibold leading-5'
+                  : 'font-headline-sm text-headline-sm text-on-surface-variant group-hover:text-on-surface block font-semibold leading-5'
               }
             >
               {p.label}
@@ -73,8 +73,8 @@ export default function PlatformTabs({ platform, onChange }) {
             <span
               className={
                 active
-                  ? 'font-label-sm text-label-sm text-secondary-fixed-dim mt-0.5'
-                  : 'font-label-sm text-label-sm text-outline mt-0.5'
+                  ? 'font-label-sm text-label-sm text-secondary-fixed-dim'
+                  : 'font-label-sm text-label-sm text-outline'
               }
             >
               {p.hint}
@@ -82,8 +82,8 @@ export default function PlatformTabs({ platform, onChange }) {
             <div
               className={
                 active
-                  ? 'w-full h-0.5 rounded-full bg-gradient-to-r from-primary to-secondary mt-2'
-                  : 'w-full h-0.5 rounded-full bg-transparent mt-2'
+                  ? 'w-full h-0.5 rounded-full bg-gradient-to-r from-primary to-secondary mt-1.5'
+                  : 'w-full h-0.5 rounded-full bg-transparent mt-1.5'
               }
             />
           </button>
