@@ -10,6 +10,7 @@ import {
   Globe,
   MoreHorizontal,
   RefreshCw,
+  Sparkles,
 } from 'lucide-react'
 import RefinementBar from './RefinementBar'
 
@@ -46,6 +47,8 @@ export default function PreviewPanel({
 }) {
   const [copied, setCopied] = useState(false)
   const meta = PLATFORM_META[platform] || PLATFORM_META.linkedin
+  const hasContent = Boolean(content?.trim())
+  const actionsDisabled = isGenerating || !hasContent
 
   const metrics = useMemo(() => {
     const chars = content.length
@@ -81,6 +84,7 @@ export default function PreviewPanel({
   }
 
   const handleExport = () => {
+    if (!content) return
     const blob = new Blob([content || ''], { type: 'text/markdown;charset=utf-8' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -93,51 +97,68 @@ export default function PreviewPanel({
   }
 
   return (
-    <div className="col-span-12 lg:col-span-6 flex flex-col gap-4">
-      {/* Vault header */}
-      <div className="bg-surface-container-low rounded-xl p-space-md shadow-xl border border-outline-variant flex flex-col gap-space-sm">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_#D97757]" />
-            <span className="font-headline-md text-headline-md font-bold text-on-surface">
-              GENERATED POST STAGING VAULT
-            </span>
-            <span className="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary text-label-sm font-label-sm border border-secondary/30 ml-1">
-              {meta.badge}
-            </span>
+    <div className="col-span-12 xl:col-span-6 flex flex-col gap-6 xl:sticky xl:top-20">
+      <section className="studio-panel p-6 lg:p-7 flex flex-col gap-5">
+        <div className="flex items-start justify-between flex-wrap gap-4">
+          <div className="flex flex-col gap-2 min-w-0">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <span
+                className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                  isGenerating
+                    ? 'bg-secondary animate-pulse'
+                    : hasContent
+                      ? 'bg-tertiary'
+                      : 'bg-outline/35'
+                }`}
+              />
+              <h2 className="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">
+                Staging Vault
+              </h2>
+              <span className="px-3 py-1 rounded-lg bg-secondary-container/70 text-on-secondary-container text-label-sm font-label-sm border border-secondary/20">
+                {meta.badge}
+              </span>
+            </div>
+            <p className="font-label-sm text-label-sm text-on-surface-variant pl-5">
+              Generated preview and version history
+            </p>
           </div>
-          <div className="flex items-center gap-2">
+
+          <div className="flex items-center gap-2.5 flex-wrap">
             <button
               type="button"
               onClick={() => onRegenerate?.()}
-              disabled={isGenerating}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm border border-outline-variant transition-all disabled:opacity-50"
+              disabled={actionsDisabled}
+              className="studio-chip inline-flex items-center gap-2"
             >
-              <RefreshCw className={`w-[15px] h-[15px] text-primary ${isGenerating ? 'animate-spin' : ''}`} strokeWidth={2} />
-              Regenerate ✨
+              <RefreshCw
+                className={`w-4 h-4 text-primary ${isGenerating ? 'animate-spin' : ''}`}
+                strokeWidth={2}
+              />
+              Regenerate
             </button>
             <button
               type="button"
               onClick={handleExport}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm border border-outline-variant transition-all"
+              disabled={!hasContent}
+              className="studio-chip inline-flex items-center gap-2"
             >
-              <Download className="w-[15px] h-[15px] text-outline" strokeWidth={2} />
+              <Download className="w-4 h-4 text-outline" strokeWidth={2} />
               Export Markdown
             </button>
             <button
               type="button"
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-md shadow-primary/20 hover:bg-primary-fixed transition-all"
+              disabled={!hasContent}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-soft hover:bg-primary-fixed-dim transition-all disabled:opacity-45 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <Copy className="w-4 h-4" strokeWidth={2} />
-              {copied ? 'Copied!' : '📋 Copy to Clipboard'}
+              {copied ? 'Copied' : 'Copy to Clipboard'}
             </button>
           </div>
         </div>
 
-        {/* Version tabs — empty until generate produces versions */}
         {versions.length > 0 ? (
-          <div className="flex items-center gap-1 border-b border-outline-variant pt-2 overflow-x-auto">
+          <div className="flex items-center gap-1 border-b border-outline-variant overflow-x-auto">
             {versions.map((v) => {
               const active = activeVersionId === v.id
               return (
@@ -147,8 +168,8 @@ export default function PreviewPanel({
                   onClick={() => onVersionChange?.(v.id)}
                   className={
                     active
-                      ? 'px-3.5 py-1.5 font-label-sm text-label-sm border-b-2 border-primary text-primary font-semibold flex items-center gap-1.5 whitespace-nowrap'
-                      : 'px-3.5 py-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5 whitespace-nowrap'
+                      ? 'px-4 py-3 font-label-sm text-label-sm border-b-2 border-primary text-primary font-semibold flex items-center gap-2 whitespace-nowrap focus-visible:outline-none'
+                      : 'px-4 py-3 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2 whitespace-nowrap focus-visible:outline-none'
                   }
                 >
                   {active && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
@@ -159,95 +180,130 @@ export default function PreviewPanel({
           </div>
         ) : null}
 
-        {/* Metrics */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-          <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant flex flex-col justify-between min-h-[72px]">
-            <div className="flex items-center justify-between text-label-sm font-label-sm">
+        <div className={`grid grid-cols-2 sm:grid-cols-4 gap-3.5 ${hasContent ? '' : 'opacity-55'}`}>
+          <div className="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant flex flex-col justify-between min-h-[92px]">
+            <div className="flex items-center justify-between text-label-sm font-label-sm gap-2">
               <span className="text-outline">Characters</span>
-              <span className="text-primary font-bold">
+              <span className="text-primary font-bold tabular-nums">
                 {metrics.chars.toLocaleString()}{' '}
                 <span className="text-outline font-normal">
                   / {meta.charLimit >= 1000 ? `${Math.round(meta.charLimit / 1000)}k` : meta.charLimit}
                 </span>
               </span>
             </div>
-            <div className="w-full bg-surface-container-high rounded-full h-1.5 mt-2 overflow-hidden">
+            <div className="w-full bg-surface-container-highest rounded-full h-2 mt-3 overflow-hidden">
               <div
-                className="bg-primary h-1.5 rounded-full transition-all"
+                className="bg-primary h-2 rounded-full transition-all"
                 style={{ width: `${metrics.charPct}%` }}
               />
             </div>
           </div>
-          <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant flex items-center justify-between min-h-[72px]">
+          <div className="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant flex items-center justify-between min-h-[92px]">
             <div>
               <span className="text-outline text-label-sm font-label-sm block">Words</span>
-              <span className="text-on-surface font-headline-sm font-semibold text-headline-sm">
+              <span className="text-on-surface font-headline-md font-semibold text-headline-md tabular-nums">
                 {metrics.words}
               </span>
             </div>
-            <FileText className="w-5 h-5 text-outline/50" strokeWidth={1.5} />
+            <FileText className="w-6 h-6 text-outline/40" strokeWidth={1.5} />
           </div>
-          <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant flex items-center justify-between min-h-[72px]">
+          <div className="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant flex items-center justify-between min-h-[92px]">
             <div>
               <span className="text-outline text-label-sm font-label-sm block">Read Time</span>
-              <span className="text-secondary font-headline-sm font-semibold text-headline-sm">
+              <span className="text-secondary font-headline-md font-semibold text-headline-md tabular-nums">
                 {metrics.readTime} min
               </span>
             </div>
-            <Clock className="w-5 h-5 text-outline/50" strokeWidth={1.5} />
+            <Clock className="w-6 h-6 text-outline/40" strokeWidth={1.5} />
           </div>
-          <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant flex items-center justify-between min-h-[72px]">
+          <div className="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant flex items-center justify-between min-h-[92px]">
             <div>
               <span className="text-outline text-label-sm font-label-sm block">Entities</span>
-              <span className="text-tertiary font-headline-sm font-semibold text-headline-sm">
-                {metrics.mentions} mentions, {metrics.tags} tags
+              <span className="text-on-surface font-label-sm font-semibold text-label-sm leading-snug">
+                {metrics.mentions} mentions / {metrics.tags} tags
               </span>
             </div>
-            <AtSign className="w-5 h-5 text-outline/50" strokeWidth={1.5} />
+            <AtSign className="w-6 h-6 text-outline/40" strokeWidth={1.5} />
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Preview canvas */}
-      <div className="bg-surface-container-low rounded-xl p-space-md shadow-xl border border-outline-variant flex flex-col gap-4 min-h-[480px]">
-        <div className="flex items-center justify-between pb-3 border-b border-outline-variant">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container to-secondary ring-2 ring-primary/30 flex items-center justify-center text-on-primary font-headline-sm font-bold">
+      <section className="studio-panel p-6 lg:p-7 flex flex-col gap-5 min-h-[520px]">
+        <div className="flex items-center justify-between pb-4 border-b border-outline-variant">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline-sm font-bold shadow-soft">
               You
             </div>
             <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-headline-sm text-headline-sm font-bold text-on-surface">
-                  Your Name
-                </span>
-              </div>
+              <span className="font-headline-sm text-headline-sm font-bold text-on-surface block">
+                Your Name
+              </span>
               <p className="text-on-surface-variant text-label-sm font-label-sm">
                 Preview author
               </p>
-              <div className="flex items-center gap-1 text-outline text-label-sm font-label-sm mt-0.5">
-                <span>Draft</span>
-                <span>•</span>
-                <Globe className="w-[13px] h-[13px]" strokeWidth={2} />
+              <div className="flex items-center gap-1.5 text-outline text-label-sm font-label-sm mt-0.5">
+                <span>{isGenerating ? 'Streaming' : hasContent ? 'Draft' : 'Empty'}</span>
+                <span aria-hidden>·</span>
+                <Globe className="w-3.5 h-3.5" strokeWidth={2} />
               </div>
             </div>
           </div>
-          <button type="button" className="p-1 rounded-full text-outline hover:text-on-surface transition-colors">
+          <button
+            type="button"
+            className="p-2.5 rounded-xl text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+            aria-label="More options"
+          >
             <MoreHorizontal className="w-5 h-5" strokeWidth={2} />
           </button>
         </div>
 
-        {content ? (
-          <div className="prose-zora selection:bg-primary-container selection:text-on-primary-container">
+        {hasContent ? (
+          <div className="prose-zora selection:bg-primary/15 selection:text-on-surface flex-1">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
+            {isGenerating ? (
+              <span className="inline-block w-1.5 h-4 ml-0.5 align-middle bg-primary/70 animate-pulse rounded-sm" />
+            ) : null}
+          </div>
+        ) : isGenerating ? (
+          <div className="flex-1 flex flex-col items-center justify-center gap-4 py-20 text-center px-6">
+            <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+              <Sparkles className="w-6 h-6 text-primary animate-pulse" strokeWidth={2} />
+            </div>
+            <div className="space-y-1.5">
+              <p className="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                Synthesizing draft
+              </p>
+              <p className="font-label-sm text-label-sm text-on-surface-variant max-w-sm">
+                Streaming tokens into the staging vault for {meta.badge.toLowerCase()}.
+              </p>
+            </div>
           </div>
         ) : (
-          <div className="flex-1 flex items-center justify-center text-outline font-label-sm text-label-sm py-16">
-            Generate a post to populate the staging vault.
+          <div className="flex-1 flex flex-col items-center justify-center gap-5 py-20 text-center px-6">
+            <div className="w-16 h-16 rounded-2xl bg-surface-container-high border border-outline-variant flex items-center justify-center shadow-soft">
+              <FileText className="w-7 h-7 text-outline" strokeWidth={1.75} />
+            </div>
+            <div className="space-y-2 max-w-sm">
+              <p className="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                Staging vault is empty
+              </p>
+              <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Fill the input studio with a topic and notes. Then generate to stage a live preview here.
+              </p>
+            </div>
+            <div className="flex items-center gap-2.5 pt-1">
+              <span className="px-3 py-1.5 rounded-lg bg-surface-container-high text-outline font-label-sm text-label-sm border border-outline-variant">
+                Idle
+              </span>
+              <span className="px-3 py-1.5 rounded-lg bg-surface-container-high text-outline font-label-sm text-label-sm border border-outline-variant">
+                No versions yet
+              </span>
+            </div>
           </div>
         )}
-      </div>
+      </section>
 
-      <RefinementBar onRefine={onRefine} />
+      <RefinementBar onRefine={onRefine} disabled={actionsDisabled} />
     </div>
   )
 }

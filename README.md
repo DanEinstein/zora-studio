@@ -1,6 +1,6 @@
 # Zora
 
-Zora is a local developer studio that turns raw technical notes into ready-to-publish posts for **LinkedIn**, **Medium**, and **Substack**.
+Zora is a local developer studio that turns raw technical notes into ready-to-publish posts for **LinkedIn**, **Medium** and **Substack**.
 
 - **Frontend:** React SPA (Vite) on port `5173`
 - **Backend:** FastAPI on port `8000`
@@ -87,7 +87,7 @@ Vite proxies `/api` → `http://localhost:8000`, so the browser can call `/api/v
 ## Using the studio
 
 1. Choose **Social Post** (LinkedIn) or **Article / Essay** (Medium / Substack).
-2. Fill **topic**, optional description, code notes, tags, and tone.
+2. Fill **topic**, optional description, code notes, tags and tone.
 3. Click generate (or `Ctrl`/`⌘` + `Enter`).
 4. Watch the preview stream tokens from Ollama.
 5. Use refine chips or regenerate; drafts stay in-memory as versions until you refresh.
@@ -139,7 +139,7 @@ Events are `text/event-stream` lines like `data: {"token": "..."}` and a final `
 | Health shows `"ollama": false` | Start Ollama (`ollama serve` or the desktop app), then retry `/api/v1/health`. |
 | `"model_ready": false` | Run `ollama pull gemma3:1b` and confirm with `ollama list`. |
 | Generate SSE `error` | Ollama must be up and `gemma3:1b` available; check backend terminal logs. |
-| Frontend can’t reach API | Backend must be on `:8000` and you must use `npm run dev` (Vite `/api` proxy). Calling the UI without the backend, or hitting the wrong port, will fail. |
+| Frontend can’t reach API | Backend must be on `:8000` and you must use `npm run dev` (Vite `/api` proxy). Calling the UI without the backend or hitting the wrong port will fail. |
 | CORS when calling API from another origin | Prefer the Vite proxy. Backend CORS allows localhost / `127.0.0.1` only. Direct browser calls from other hosts need a proxy or CORS change. |
 | Custom Ollama host/port | Set `OLLAMA_BASE_URL` (see `.env.example`) before starting uvicorn. |
 

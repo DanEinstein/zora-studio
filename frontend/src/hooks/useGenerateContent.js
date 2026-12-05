@@ -126,7 +126,7 @@ export function useGenerateContent() {
           }
         }
 
-        // Stream closed without explicit done — still keep successful output
+        // Stream closed without explicit done; still keep successful output
         if (!finished && accumulated && !controller.signal.aborted) {
           const label = payload.refinement
             ? `Refined: ${payload.refinement}`
