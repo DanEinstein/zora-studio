@@ -17,7 +17,12 @@
     display: none;
   }
 
-  html.dark,
+  html {
+    color-scheme: light;
+  }
+
+  html,
+  body,
   #root {
     background-color: theme('colors.background');
     color: theme('colors.on-surface');
@@ -66,7 +71,7 @@
   }
 
   .prose-zora pre {
-    @apply p-3.5 font-code-md text-code-md text-on-surface overflow-x-auto leading-relaxed bg-surface-container-lowest rounded-lg border border-outline-variant/30 my-3;
+    @apply p-3.5 font-code-md text-code-md text-on-surface overflow-x-auto leading-relaxed bg-surface-container-lowest rounded-lg border border-outline-variant my-3;
   }
 
   .prose-zora pre code {

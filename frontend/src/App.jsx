@@ -101,25 +101,25 @@ export default function App() {
   return (
     <div className="bg-background font-body-md text-on-surface antialiased min-h-screen flex flex-col">
       {/* Fixed header */}
-      <header className="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-outline-variant/30">
+      <header className="fixed top-0 w-full z-50 bg-sidebar/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.18)] border-b border-white/10">
         <div className="h-16 w-full px-6 flex items-center justify-between gap-space-md">
           <div className="flex items-center gap-space-sm shrink-0">
-            <span className="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">
+            <span className="font-headline-sm text-headline-sm text-on-sidebar tracking-tight font-bold">
               Zora
             </span>
-            <span className="px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm tracking-wider uppercase">
+            <span className="px-space-xs py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm tracking-wider uppercase">
               STUDIO
             </span>
           </div>
 
-          <nav className="flex items-center p-1 bg-surface-container-lowest rounded-full">
+          <nav className="flex items-center p-1 bg-white/10 rounded-full">
             <button
               type="button"
               onClick={() => handleModeChange('social')}
               className={
                 mode === 'social'
                   ? 'px-space-md py-1.5 transition-all bg-primary-container text-on-primary-container rounded-full font-label-md text-label-md'
-                  : 'px-space-md py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-all'
+                  : 'px-space-md py-1.5 rounded-full text-on-sidebar/70 font-label-md text-label-md hover:bg-white/10 hover:text-on-sidebar transition-all'
               }
             >
               Social Post
@@ -130,7 +130,7 @@ export default function App() {
               className={
                 mode === 'article'
                   ? 'px-space-md py-1.5 transition-all bg-primary-container text-on-primary-container rounded-full font-label-md text-label-md'
-                  : 'px-space-md py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-all'
+                  : 'px-space-md py-1.5 rounded-full text-on-sidebar/70 font-label-md text-label-md hover:bg-white/10 hover:text-on-sidebar transition-all'
               }
             >
               Article / Essay
@@ -140,7 +140,7 @@ export default function App() {
           <div className="flex items-center gap-space-md shrink-0">
             <button
               type="button"
-              className="flex items-center gap-space-xs px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all border border-outline-variant/30"
+              className="flex items-center gap-space-xs px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 text-on-sidebar/80 hover:text-on-sidebar transition-all border border-white/10"
             >
               <FileText className="w-3.5 h-3.5 text-secondary" strokeWidth={2} />
               <span className="font-label-md text-label-md">
@@ -149,13 +149,13 @@ export default function App() {
             </button>
             <button
               type="button"
-              className="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all flex items-center justify-center"
+              className="p-1.5 rounded-full text-on-sidebar/70 hover:text-on-sidebar hover:bg-white/10 transition-all flex items-center justify-center"
               aria-label="Theme"
             >
               <Moon className="w-[18px] h-[18px]" strokeWidth={2} />
             </button>
             <div
-              className="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant bg-gradient-to-br from-primary-container to-tertiary"
+              className="w-8 h-8 rounded-full object-cover ring-1 ring-white/20 bg-gradient-to-br from-primary-container to-tertiary"
               aria-hidden
             />
           </div>
@@ -164,7 +164,7 @@ export default function App() {
 
       <main className="w-full pt-16 bg-background flex-1 flex flex-col">
         {/* Telemetry strip */}
-        <div className="w-full bg-surface-container-lowest px-6 py-2 flex flex-wrap items-center justify-between gap-space-sm border-b border-outline-variant/20">
+        <div className="w-full bg-surface-container-lowest px-6 py-2 flex flex-wrap items-center justify-between gap-space-sm border-b border-outline-variant">
           <div className="flex items-center gap-space-md flex-wrap">
             <div className="flex items-center gap-1.5 font-label-sm text-label-sm text-secondary">
               <span

@@ -75,7 +75,7 @@ export default function InputStudio({
   return (
     <div className="col-span-12 lg:col-span-6 flex flex-col gap-5">
       {/* 1. TARGET DISTRIBUTION RAIL */}
-      <div className="bg-surface-container-low rounded-xl px-space-md py-space-sm shadow-xl relative overflow-hidden border border-outline-variant/30">
+      <div className="bg-surface-container-low rounded-xl px-space-md py-space-sm shadow-xl relative overflow-hidden border border-outline-variant">
         <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-primary/10 blur-2xl pointer-events-none" />
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-space-xs">
@@ -90,7 +90,7 @@ export default function InputStudio({
       </div>
 
       {/* 2. CONCEPT & EVENT DESCRIPTION */}
-      <div className="bg-surface-container-low rounded-xl p-space-md shadow-xl flex flex-col gap-space-md border border-outline-variant/30">
+      <div className="bg-surface-container-low rounded-xl p-space-md shadow-xl flex flex-col gap-space-md border border-outline-variant">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-space-xs">
             <Terminal className="text-secondary w-5 h-5" strokeWidth={2} />
@@ -111,7 +111,7 @@ export default function InputStudio({
             value={topic}
             onChange={(e) => onTopicChange(e.target.value)}
             placeholder="e.g. Raft Consensus Implementation Notes"
-            className="w-full bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm px-space-md py-3 rounded-lg focus:outline-none focus:bg-surface-container focus:ring-1 focus:ring-primary shadow-inner placeholder:text-outline border border-outline-variant/40"
+            className="w-full bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm px-space-md py-3 rounded-lg focus:outline-none focus:bg-surface-container focus:ring-1 focus:ring-primary shadow-inner placeholder:text-outline border border-outline-variant"
           />
         </div>
 
@@ -122,7 +122,7 @@ export default function InputStudio({
             value={description}
             onChange={(e) => onDescriptionChange(e.target.value)}
             placeholder="Describe the event, breakthrough, or study milestone..."
-            className="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-3 rounded-lg focus:outline-none focus:bg-surface-container focus:ring-1 focus:ring-primary shadow-inner placeholder:text-outline border border-outline-variant/40 resize-none leading-relaxed"
+            className="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-3 rounded-lg focus:outline-none focus:bg-surface-container focus:ring-1 focus:ring-primary shadow-inner placeholder:text-outline border border-outline-variant resize-none leading-relaxed"
           />
         </div>
 
@@ -133,9 +133,9 @@ export default function InputStudio({
               {approxTokens} tokens / {notesLines} lines · {combinedLength}/{COMBINED_MAX}
             </span>
           </div>
-          <div className="relative rounded-lg bg-surface-container-lowest p-space-xs overflow-hidden focus-within:ring-1 focus-within:ring-primary shadow-inner border border-outline-variant/40">
+          <div className="relative rounded-lg bg-surface-container-lowest p-space-xs overflow-hidden focus-within:ring-1 focus-within:ring-primary shadow-inner border border-outline-variant">
             <div className="flex gap-2">
-              <div className="select-none py-1.5 px-1 text-right font-label-sm text-label-sm text-outline-variant flex flex-col gap-1">
+              <div className="select-none py-1.5 px-1 text-right font-label-sm text-label-sm text-outline/50 flex flex-col gap-1">
                 {Array.from({ length: Math.max(5, Math.min(notesLines, 12)) }, (_, i) => (
                   <span key={i}>{String(i + 1).padStart(2, '0')}</span>
                 ))}
@@ -155,7 +155,7 @@ export default function InputStudio({
       </div>
 
       {/* 3. HASHTAGS, MENTIONS & AUDIENCE */}
-      <div className="bg-surface-container-low rounded-xl p-space-md shadow-xl flex flex-col gap-space-md border border-outline-variant/30">
+      <div className="bg-surface-container-low rounded-xl p-space-md shadow-xl flex flex-col gap-space-md border border-outline-variant">
         <div className="flex items-center gap-space-xs">
           <Tag className="text-primary w-5 h-5" strokeWidth={2} />
           <label className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
@@ -165,7 +165,7 @@ export default function InputStudio({
 
         <div className="flex flex-col gap-1.5">
           <span className="font-label-sm text-label-sm text-outline">Hashtags &amp; Mentions</span>
-          <div className="flex flex-wrap items-center gap-1.5 p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 min-h-[48px]">
+          <div className="flex flex-wrap items-center gap-1.5 p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant min-h-[48px]">
             {tags.map((tag) => {
               const isMention = tag.startsWith('@')
               return (
@@ -220,7 +220,7 @@ export default function InputStudio({
                   className={
                     active
                       ? 'px-3 py-1.5 rounded-full text-label-sm font-label-sm bg-primary/20 text-primary border border-primary/40 font-semibold shadow-sm'
-                      : 'px-3 py-1.5 rounded-full text-label-sm font-label-sm bg-surface-container hover:bg-surface-container-high text-on-surface-variant border border-outline-variant/30 transition-colors'
+                      : 'px-3 py-1.5 rounded-full text-label-sm font-label-sm bg-surface-container hover:bg-surface-container-high text-on-surface-variant border border-outline-variant transition-colors'
                   }
                 >
                   {t.label}
@@ -236,7 +236,7 @@ export default function InputStudio({
         type="button"
         disabled={isGenerating}
         onClick={() => onGenerate?.()}
-        className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-primary-container via-[#8657f6] to-secondary p-[1px] shadow-lg shadow-primary-container/20 hover:shadow-primary-container/40 hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 disabled:opacity-60 disabled:pointer-events-none"
+        className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-primary-container to-secondary p-[1px] shadow-lg shadow-primary-container/20 hover:shadow-primary-container/40 hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 disabled:opacity-60 disabled:pointer-events-none"
       >
         <div className="flex items-center justify-between w-full bg-gradient-to-r from-surface-container-lowest/90 via-surface-container-low/90 to-surface-container-lowest/90 px-6 py-4 rounded-[11px] backdrop-blur-md">
           <div className="flex items-center gap-3">
@@ -250,7 +250,7 @@ export default function InputStudio({
               </span>
             </div>
           </div>
-          <kbd className="px-2.5 py-1 rounded bg-surface-container-high text-outline text-label-sm font-label-sm border border-outline-variant/40 shadow-inner">
+          <kbd className="px-2.5 py-1 rounded bg-surface-container-high text-outline text-label-sm font-label-sm border border-outline-variant shadow-inner">
             {modHint} + Enter
           </kbd>
         </div>

@@ -47,8 +47,8 @@ export default function PlatformTabs({ platform, onChange }) {
             onClick={() => onChange(p.id)}
             className={
               active
-                ? 'platform-tab relative group flex flex-col items-start px-2.5 py-2 rounded-lg bg-surface-container-high transition-all text-left shadow-[0_0_20px_rgba(160,120,255,0.18)] border border-primary/40'
-                : 'platform-tab relative group flex flex-col items-start px-2.5 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-all text-left border border-outline-variant/20'
+                ? 'platform-tab relative group flex flex-col items-start px-2.5 py-2 rounded-lg bg-surface-container-high transition-all text-left shadow-[0_0_20px_rgba(99,102,241,0.18)] border border-primary/40'
+                : 'platform-tab relative group flex flex-col items-start px-2.5 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-all text-left border border-outline-variant'
             }
           >
             <div className="w-full flex items-center justify-between mb-1">
@@ -56,8 +56,8 @@ export default function PlatformTabs({ platform, onChange }) {
               <span
                 className={
                   active
-                    ? 'w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#4cd7f6]'
-                    : 'w-2 h-2 rounded-full bg-outline-variant'
+                    ? 'w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#D97757]'
+                    : 'w-2 h-2 rounded-full bg-outline/40'
                 }
               />
             </div>
