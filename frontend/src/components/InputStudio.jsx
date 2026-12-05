@@ -73,11 +73,11 @@ export default function InputStudio({
   }
 
   return (
-    <div className="col-span-12 lg:col-span-5 flex flex-col gap-5">
+    <div className="col-span-12 lg:col-span-6 flex flex-col gap-5">
       {/* 1. TARGET DISTRIBUTION RAIL */}
-      <div className="bg-surface-container-low rounded-xl p-space-md shadow-xl relative overflow-hidden border border-outline-variant/30">
+      <div className="bg-surface-container-low rounded-xl px-space-md py-space-sm shadow-xl relative overflow-hidden border border-outline-variant/30">
         <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-primary/10 blur-2xl pointer-events-none" />
-        <div className="flex items-center justify-between mb-space-sm">
+        <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-space-xs">
             <GraphHub className="text-primary w-5 h-5" strokeWidth={2} />
             <span className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
@@ -111,18 +111,18 @@ export default function InputStudio({
             value={topic}
             onChange={(e) => onTopicChange(e.target.value)}
             placeholder="e.g. Raft Consensus Implementation Notes"
-            className="w-full bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm px-space-md py-space-sm rounded-lg focus:outline-none focus:bg-surface-container focus:ring-1 focus:ring-primary shadow-inner placeholder:text-outline border border-outline-variant/40"
+            className="w-full bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm px-space-md py-3 rounded-lg focus:outline-none focus:bg-surface-container focus:ring-1 focus:ring-primary shadow-inner placeholder:text-outline border border-outline-variant/40"
           />
         </div>
 
         <div className="flex flex-col gap-1">
           <span className="font-label-sm text-label-sm text-outline">Deep Event / Study Description</span>
           <textarea
-            rows={3}
+            rows={4}
             value={description}
             onChange={(e) => onDescriptionChange(e.target.value)}
             placeholder="Describe the event, breakthrough, or study milestone..."
-            className="w-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm px-space-md py-space-sm rounded-lg focus:outline-none focus:bg-surface-container focus:ring-1 focus:ring-primary shadow-inner placeholder:text-outline border border-outline-variant/40 resize-none leading-relaxed"
+            className="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-3 rounded-lg focus:outline-none focus:bg-surface-container focus:ring-1 focus:ring-primary shadow-inner placeholder:text-outline border border-outline-variant/40 resize-none leading-relaxed"
           />
         </div>
 
@@ -141,12 +141,12 @@ export default function InputStudio({
                 ))}
               </div>
               <textarea
-                rows={5}
+                rows={6}
                 spellCheck={false}
                 value={notes}
                 maxLength={COMBINED_MAX}
                 onChange={(e) => onNotesChange(e.target.value)}
-                className="w-full bg-transparent text-on-surface font-code-md text-code-md p-1.5 focus:outline-none resize-none leading-relaxed placeholder:text-outline selection:bg-primary-container selection:text-on-primary-container"
+                className="w-full bg-transparent text-on-surface font-code-lg text-code-lg p-2 focus:outline-none resize-none leading-relaxed placeholder:text-outline selection:bg-primary-container selection:text-on-primary-container"
                 placeholder="Paste raw notes, bullets, or code…"
               />
             </div>
@@ -165,7 +165,7 @@ export default function InputStudio({
 
         <div className="flex flex-col gap-1.5">
           <span className="font-label-sm text-label-sm text-outline">Hashtags &amp; Mentions</span>
-          <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-lg bg-surface-container-lowest border border-outline-variant/40 min-h-[44px]">
+          <div className="flex flex-wrap items-center gap-1.5 p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 min-h-[48px]">
             {tags.map((tag) => {
               const isMention = tag.startsWith('@')
               return (
