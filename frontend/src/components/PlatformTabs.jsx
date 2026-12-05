@@ -51,13 +51,6 @@ export default function PlatformTabs({ platform, onChange }) {
               >
                 <Icon className="w-4 h-4" strokeWidth={2} />
               </span>
-              <span
-                className={
-                  active
-                    ? 'w-2 h-2 rounded-full bg-secondary'
-                    : 'w-2 h-2 rounded-full bg-outline/30'
-                }
-              />
             </div>
             <span
               className={

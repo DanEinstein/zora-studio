@@ -91,6 +91,12 @@ export default function App() {
   )
 
   const busy = isStreaming
+  const PLATFORM_LABELS = {
+    linkedin: 'LinkedIn',
+    medium: 'Medium',
+    substack: 'Substack',
+  }
+  const platformLabel = PLATFORM_LABELS[platform] || platform
 
   return (
     <div className="bg-background font-body-md text-on-surface antialiased min-h-screen">
@@ -108,27 +114,28 @@ export default function App() {
 
       <main className="ml-sidebar min-h-screen flex flex-col">
         <div className="sticky top-0 z-30 border-b border-outline-variant bg-background/90 backdrop-blur-md">
-          <div className="px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-4 flex-wrap">
-              <div className="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
-                <span
-                  className={`w-2 h-2 rounded-full bg-secondary ${isStreaming ? 'animate-pulse' : 'opacity-40'}`}
-                />
-                {isStreaming ? `Stream active: ${streamName}` : 'Ready'}
-              </div>
-              <span className="hidden sm:inline text-outline-variant">|</span>
-              <span className="font-label-sm text-label-sm text-outline uppercase tracking-wide">
-                {platform}
-              </span>
+          <div className="px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <span
+                className={`w-2 h-2 rounded-full shrink-0 bg-secondary ${
+                  isStreaming ? 'animate-pulse' : 'opacity-35'
+                }`}
+                aria-hidden
+              />
+              <p className="font-label-sm text-label-sm text-on-surface-variant truncate">
+                {isStreaming
+                  ? `Generating for ${platformLabel}`
+                  : `${platformLabel} ready`}
+              </p>
             </div>
             <span
               className={
                 isStreaming
-                  ? 'px-3 py-1.5 rounded-lg bg-primary/10 text-primary font-label-sm text-label-sm font-medium border border-primary/20'
-                  : 'px-3 py-1.5 rounded-lg bg-surface text-on-surface-variant font-label-sm text-label-sm font-medium border border-outline-variant'
+                  ? 'px-2.5 py-1 rounded-md bg-primary/10 text-primary font-label-sm text-label-sm font-medium'
+                  : 'px-2.5 py-1 rounded-md text-on-surface-variant font-label-sm text-label-sm'
               }
             >
-              {isStreaming ? 'Generating' : 'Idle'}
+              {isStreaming ? 'Streaming' : 'Idle'}
             </span>
           </div>
         </div>
